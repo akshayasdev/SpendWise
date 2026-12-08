@@ -1,0 +1,239 @@
+
+.add-transaction-container {
+  min-height: 100vh;
+  padding: 35px 5%;
+  background: #F8FAFC;
+}
+
+.add-transaction-header {
+  margin-bottom: 25px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #16856B;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.back-link:hover {
+  color: #116B56;
+}
+
+.add-transaction-header h1 {
+  color: #172B4D;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.add-transaction-header p {
+  color: #64748B;
+}
+
+.add-transaction-card {
+  max-width: 650px;
+  padding: 30px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(23, 43, 77, 0.06);
+}
+
+.add-transaction-card h2 {
+  color: #172B4D;
+  font-size: 21px;
+}
+
+.add-transaction-subtitle {
+  color: #64748B;
+  font-size: 14px;
+  margin: 8px 0 25px;
+}
+
+.add-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.add-form-group label {
+  color: #172B4D;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.add-form-group input,
+.add-form-group select,
+.add-form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #DCE5EF;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: #172B4D;
+}
+
+.add-form-group textarea {
+  resize: vertical;
+}
+
+.add-form-group input:focus,
+.add-form-group select:focus,
+.add-form-group textarea:focus {
+  border-color: #16856B;
+}
+
+.save-transaction-btn {
+  width: 100%;
+  padding: 14px;
+  background: #16856B;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-transaction-btn:hover {
+  background: #116B56;
+}
+
+.save-transaction-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.add-transaction-error {
+  color: #D45B5B;
+  background: #FCE8E8;
+  padding: 12px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .add-transaction-container {
+    padding: 20px;
+  }
+
+  .add-transaction-card {
+    padding: 22px;
+  }
+}
+
+/* Transaction form action buttons */
+.add-transaction-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.save-transaction-btn {
+  flex: 1;
+  width: auto;
+  min-height: 48px;
+  padding: 13px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: linear-gradient(135deg, #16856B, #119B7B);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(22, 133, 107, 0.16);
+}
+
+.save-transaction-btn:hover {
+  background: #116B56;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(22, 133, 107, 0.22);
+}
+
+.cancel-transaction-btn {
+  min-height: 48px;
+  padding: 13px 22px;
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #DCE5EF;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cancel-transaction-btn:hover {
+  background: #E2E8F0;
+  border-color: #CBD5E1;
+  transform: translateY(-2px);
+}
+
+.save-transaction-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 480px) {
+  .add-transaction-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .save-transaction-btn,
+  .cancel-transaction-btn {
+    width: 100%;
+  }
+}
+.add-transaction-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.save-transaction-btn,
+.cancel-transaction-btn {
+  height: 60px;
+  min-height: 60px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.save-transaction-btn {
+  flex: 1;
+}
+
+.cancel-transaction-btn {
+  flex: 0 0 140px;
+}
+.cancel-transaction-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+.cancel-transaction-btn svg {
+  display: block;
+  flex-shrink: 0;
+  transform: translateY(1px);
+}

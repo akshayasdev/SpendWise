@@ -1,0 +1,20 @@
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #172B4D;
+  background: #F8FAFC;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #F8FAFC;
+}
