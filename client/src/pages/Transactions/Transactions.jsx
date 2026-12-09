@@ -38,7 +38,6 @@ function Transactions() {
     category: "",
     paymentMethod: "UPI",
     date: "",
-    description: "",
   });
 
   const getConfig = () => ({
@@ -47,19 +46,13 @@ function Transactions() {
     },
   });
 
-  // ===================================
   // FETCH TRANSACTIONS
-  // ===================================
-
   const fetchTransactions = async () => {
     try {
       setLoading(true);
       setError("");
 
-      const response = await API.get(
-        "/transactions",
-        getConfig()
-      );
+      const response = await API.get("/transactions", getConfig());
 
       const transactionList = Array.isArray(response.data)
         ? response.data
@@ -91,10 +84,7 @@ function Transactions() {
     fetchTransactions();
   }, []);
 
-  // ===================================
   // FORMAT CURRENCY AND DATE
-  // ===================================
-
   const formatCurrency = (amount) =>
     new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -112,16 +102,12 @@ function Transactions() {
     });
   };
 
-  // ===================================
   // SEARCH AND FILTER
-  // ===================================
-
   const filteredTransactions = transactions.filter((item) => {
     const search = searchTerm.toLowerCase();
 
     const matchesSearch =
       String(item.category || "").toLowerCase().includes(search) ||
-      String(item.description || "").toLowerCase().includes(search) ||
       String(item.paymentMethod || "").toLowerCase().includes(search);
 
     const matchesType =
@@ -134,10 +120,7 @@ function Transactions() {
     return matchesSearch && matchesType && matchesCategory;
   });
 
-  // ===================================
   // EDIT TRANSACTION
-  // ===================================
-
   const handleEdit = (transaction) => {
     setEditingId(transaction._id);
 
@@ -149,7 +132,6 @@ function Transactions() {
       date: transaction.date
         ? new Date(transaction.date).toISOString().split("T")[0]
         : "",
-      description: transaction.description || "",
     });
 
     setError("");
@@ -206,13 +188,11 @@ function Transactions() {
     }
   };
 
-  // ===================================
   // DELETE TRANSACTION
-  // ===================================
-
   const handleDelete = async (id) => {
     try {
       setError("");
+
       await API.delete(
         `/transactions/${id}`,
         getConfig()
@@ -230,10 +210,7 @@ function Transactions() {
     }
   };
 
-  // ===================================
   // SUMMARY
-  // ===================================
-
   const totalIncome = transactions
     .filter((item) => item.type === "income")
     .reduce(
@@ -248,10 +225,7 @@ function Transactions() {
       0
     );
 
-  // ===================================
   // LOADING SCREEN
-  // ===================================
-
   if (loading) {
     return (
       <div className="transactions-container">
@@ -260,15 +234,11 @@ function Transactions() {
     );
   }
 
-  // ===================================
   // MAIN PAGE
-  // ===================================
-
   return (
     <div className="transactions-container">
 
       {/* HEADER */}
-
       <div className="transactions-header">
         <div>
           <h1>Transactions</h1>
@@ -295,7 +265,6 @@ function Transactions() {
       </div>
 
       {/* MESSAGES */}
-
       {error && (
         <div className="transaction-error">
           {error}
@@ -309,7 +278,6 @@ function Transactions() {
       )}
 
       {/* SUMMARY CARDS */}
-
       <section className="transaction-summary">
 
         <div className="transaction-summary-card">
@@ -336,7 +304,6 @@ function Transactions() {
       </section>
 
       {/* SEARCH AND FILTERS */}
-
       <section className="transaction-filter-section">
 
         <div className="transaction-search">
@@ -344,7 +311,7 @@ function Transactions() {
 
           <input
             type="text"
-            placeholder="Search category, description or payment method..."
+            placeholder="Search category or payment method..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -375,7 +342,6 @@ function Transactions() {
       </section>
 
       {/* TRANSACTION TABLE */}
-
       <section className="transaction-table-card">
 
         <div className="transaction-table-heading">
@@ -399,7 +365,6 @@ function Transactions() {
                 <tr>
                   <th>Date</th>
                   <th>Category</th>
-                  <th>Description</th>
                   <th>Payment Method</th>
                   <th>Type</th>
                   <th>Amount</th>
@@ -416,8 +381,6 @@ function Transactions() {
                     <td>
                       <strong>{item.category}</strong>
                     </td>
-
-                    <td>{item.description || "-"}</td>
 
                     <td>{item.paymentMethod || "-"}</td>
 
@@ -477,7 +440,6 @@ function Transactions() {
       </section>
 
       {/* EDIT TRANSACTION MODAL */}
-
       {editingId && (
         <div className="edit-transaction-overlay">
 
@@ -524,8 +486,6 @@ function Transactions() {
                   required
                 />
               </div>
-
-              {/* CUSTOM CATEGORY INPUT */}
 
               <div className="add-form-group">
                 <label>Category</label>
@@ -579,18 +539,6 @@ function Transactions() {
                 />
               </div>
 
-              <div className="add-form-group">
-                <label>Description</label>
-
-                <textarea
-                  name="description"
-                  value={editForm.description}
-                  onChange={handleEditChange}
-                  placeholder="Enter description"
-                  rows="3"
-                />
-              </div>
-
               <div className="edit-transaction-actions">
 
                 <button
@@ -618,7 +566,6 @@ function Transactions() {
       )}
 
       {/* DELETE CONFIRMATION */}
-
       {deletingId && (
         <div className="edit-transaction-overlay">
 

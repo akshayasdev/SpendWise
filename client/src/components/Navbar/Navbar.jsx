@@ -31,10 +31,7 @@ function Navbar() {
     },
   });
 
-  // ===================================
   // FETCH UNREAD NOTIFICATION COUNT
-  // ===================================
-
   const fetchUnreadCount = async () => {
     const token = localStorage.getItem("spendwiseToken");
 
@@ -44,39 +41,23 @@ function Navbar() {
     }
 
     try {
-      const response = await API.get(
-        "/notifications",
-        getConfig()
-      );
-
+      const response = await API.get("/notifications", getConfig());
       setUnreadCount(response.data.unreadCount || 0);
     } catch (error) {
-      console.error(
-        "Unable to fetch notification count:",
-        error
-      );
+      console.error("Unable to fetch notification count:", error);
     }
   };
 
-  // ===================================
   // AUTOMATIC REFRESH
-  // ===================================
-
   useEffect(() => {
     fetchUnreadCount();
 
-    const intervalId = window.setInterval(
-      fetchUnreadCount,
-      15000
-    );
+    const intervalId = window.setInterval(fetchUnreadCount, 15000);
 
     return () => window.clearInterval(intervalId);
   }, []);
 
-  // ===================================
   // NAVIGATION LINKS
-  // ===================================
-
   const navLinks = [
     {
       name: "Dashboard",
@@ -115,10 +96,7 @@ function Navbar() {
     },
   ];
 
-  // ===================================
   // LOGOUT
-  // ===================================
-
   const handleLogout = () => {
     localStorage.removeItem("spendwiseToken");
     localStorage.removeItem("spendwiseUser");
@@ -133,24 +111,17 @@ function Navbar() {
     setMenuOpen(false);
   };
 
-  // ===================================
   // NOTIFICATIONS NAVIGATION
-  // ===================================
-
   const openNotifications = () => {
     setMenuOpen(false);
     navigate("/notifications");
   };
 
-  // ===================================
-  // MAIN NAVBAR
-  // ===================================
-
   return (
     <header className="navbar">
       <div className="navbar-container">
 
-        {/* LOGO */}
+        {/* TALLYTEAL BRAND */}
 
         <NavLink
           to="/dashboard"
@@ -158,12 +129,16 @@ function Navbar() {
           onClick={closeMenu}
         >
           <div className="navbar-logo-icon">
-            <Wallet size={23} />
+            <img
+              src="/favicon.svg"
+              alt="TallyTeal Logo"
+              className="navbar-logo"
+            />
           </div>
 
           <div className="navbar-brand-text">
-            <h2>SpendWise</h2>
-            <span>Track Smart. Spend Better.</span>
+            <h2>TallyTeal</h2>
+            <span>Your Money. Your Way.</span>
           </div>
         </NavLink>
 
@@ -224,7 +199,7 @@ function Navbar() {
                 <Icon size={18} />
                 <span>{link.name}</span>
               </NavLink>
-          );
+            );
           })}
 
           {/* LOGOUT */}

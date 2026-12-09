@@ -21,14 +21,14 @@ const monthNames = [
 ];
 
 const categoryColors = [
-  "#16856B",
-  "#172B4D",
+  "#087F6A",
+  "#35A88F",
+  "#075E50",
   "#E5A43B",
-  "#D45B5B",
-  "#64748B",
-  "#8B5CF6",
+  "#DC5555",
+  "#668078",
   "#0891B2",
-  "#DB2777",
+  "#8B5CF6",
 ];
 
 function Insights() {
@@ -47,10 +47,7 @@ function Insights() {
       setLoading(true);
       setError("");
 
-      const response = await API.get(
-        "/insights",
-        getConfig()
-      );
+      const response = await API.get("/insights", getConfig());
 
       setInsights(response.data);
     } catch (err) {
@@ -96,7 +93,7 @@ function Insights() {
     return (
       <div className="insights-container">
         <p className="insights-loading">
-          Analysing your spending patterns...
+          Analysing your TallyTeal spending patterns...
         </p>
       </div>
     );
@@ -232,7 +229,7 @@ function Insights() {
 
           </section>
 
-          {/* Comparison Section */}
+          {/* Monthly Spending Comparison */}
           <section className="insights-comparison-card">
             <div className="insights-section-heading">
               <h2>Monthly Spending Comparison</h2>
@@ -304,6 +301,9 @@ function Insights() {
                       ? (amount / highestAmount) * 100
                       : 0;
 
+                  const color =
+                    categoryColors[index % categoryColors.length];
+
                   return (
                     <div
                       className="insights-category-item"
@@ -314,10 +314,7 @@ function Insights() {
                           <span
                             className="insights-category-dot"
                             style={{
-                              backgroundColor:
-                                categoryColors[
-                                  index % categoryColors.length
-                                ],
+                              backgroundColor: color,
                             }}
                           />
 
@@ -334,10 +331,7 @@ function Insights() {
                           className="insights-progress-fill"
                           style={{
                             width: `${percentage}%`,
-                            backgroundColor:
-                              categoryColors[
-                                index % categoryColors.length
-                              ],
+                            backgroundColor: color,
                           }}
                         />
                       </div>

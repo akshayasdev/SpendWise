@@ -202,7 +202,7 @@ function Profile() {
     });
   };
 
-  // Logout from all SpendWise sessions
+  // Logout from all TallyTeal sessions
   const handleLogoutAllDevices = async () => {
     const confirmed = window.confirm(
       "Are you sure you want to log out from all devices?"
@@ -544,7 +544,7 @@ function Profile() {
       <div className="profile-header">
         <h1>My Profile</h1>
         <p>
-          View and manage your SpendWise account information.
+          View and manage your TallyTeal account information.
         </p>
       </div>
 
@@ -570,7 +570,7 @@ function Profile() {
           </div>
 
           <div className="profile-user-heading">
-            <h2>{user.name || "SpendWise User"}</h2>
+            <h2>{user.name || "TallyTeal User"}</h2>
             <p>{user.email || "Email not available"}</p>
 
             <span className="profile-account-badge">
@@ -767,7 +767,7 @@ function Profile() {
                 <h3>Account Security</h3>
                 <p>
                   {isGoogleOnlyUser
-                    ? "Your account uses Google authentication to sign in to SpendWise."
+                    ? "Your account uses Google authentication to sign in to TallyTeal."
                     : "Your account is protected with password authentication."}
                 </p>
               </div>
@@ -784,7 +784,7 @@ function Profile() {
                 <div>
                   <h3>Logout from All Devices</h3>
                   <p>
-                    Sign out of your SpendWise account on every device.
+                    Sign out of your TallyTeal account on every device.
                   </p>
                 </div>
               </div>
@@ -814,7 +814,7 @@ function Profile() {
                 <div>
                   <h3>Active Sessions</h3>
                   <p>
-                    View devices currently signed in to your SpendWise account.
+                    View devices currently signed in to your TallyTeal account.
                   </p>
                 </div>
 
@@ -1019,7 +1019,7 @@ function Profile() {
 
       <div className="profile-brand-note">
         <Wallet size={18} />
-        <span>SpendWise – Track Smart. Spend Better.</span>
+        <span>TallyTeal – Your Money. Your Way.</span>
       </div>
     </div>
   );

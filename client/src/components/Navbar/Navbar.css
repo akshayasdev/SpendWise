@@ -1,6 +1,6 @@
 
 /* =========================================
-   SPENDWISE GLASS NAVBAR
+   TALLYTEAL GLASS NAVBAR
 ========================================= */
 
 .navbar {
@@ -10,12 +10,12 @@
   top: 0;
   z-index: 1000;
 
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
-  border-bottom: 1px solid rgba(226, 232, 240, 0.65);
-  box-shadow: 0 4px 20px rgba(23, 43, 77, 0.045);
+  border-bottom: 1px solid rgba(8, 127, 106, 0.12);
+  box-shadow: 0 4px 20px rgba(8, 127, 106, 0.06);
 }
 
 .navbar-container {
@@ -40,26 +40,38 @@
 }
 
 .navbar-logo-icon {
-  width: 39px;
-  height: 39px;
-  background: #172B4D;
-  color: #FFFFFF;
-  border-radius: 10px;
+  width: 49px;
+  height: 49px;
+  background: #087F6A;
+  border-radius: 13px;
+  padding: 7px;
 
   display: flex;
   justify-content: center;
   align-items: center;
+
+  box-shadow: 0 4px 10px rgba(8, 127, 106, 0.18);
+  overflow: hidden;
+}
+
+/* TALLYTEAL LOGO IMAGE */
+
+.navbar-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .navbar-brand-text h2 {
-  color: #172B4D;
+  color: #075E50;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .navbar-brand-text span {
-  color: #64748B;
+  color: #668078;
   font-size: 9px;
 }
 
@@ -83,10 +95,10 @@
   width: 39px;
   height: 39px;
 
-  background: rgba(248, 250, 252, 0.7);
-  color: #172B4D;
+  background: #F4F8F6;
+  color: #087F6A;
 
-  border: 1px solid rgba(220, 229, 239, 0.8);
+  border: 1px solid rgba(8, 127, 106, 0.15);
   border-radius: 50%;
   cursor: pointer;
 
@@ -94,8 +106,8 @@
 }
 
 .navbar-notification-btn:hover {
-  background: rgba(225, 245, 236, 0.9);
-  color: #16856B;
+  background: #DDF3EC;
+  color: #075E50;
   transform: translateY(-2px);
 }
 
@@ -112,7 +124,7 @@
   align-items: center;
   justify-content: center;
 
-  background: #D45B5B;
+  background: #DC5555;
   color: #FFFFFF;
 
   font-size: 10px;
@@ -137,8 +149,8 @@
 
   padding: 9px 11px;
 
-  border-radius: 7px;
-  color: #64748B;
+  border-radius: 8px;
+  color: #668078;
   text-decoration: none;
 
   font-size: 12px;
@@ -149,13 +161,13 @@
 }
 
 .navbar-link:hover {
-  background: rgba(241, 245, 249, 0.85);
-  color: #172B4D;
+  background: #F0F8F5;
+  color: #087F6A;
 }
 
 .navbar-link.active {
-  background: rgba(225, 245, 236, 0.9);
-  color: #16856B;
+  background: #DDF3EC;
+  color: #075E50;
 }
 
 /* LOGOUT */
@@ -169,11 +181,11 @@
   padding: 9px 12px;
   margin-left: 7px;
 
-  background: rgba(252, 232, 232, 0.85);
-  color: #D45B5B;
+  background: #FFF0F0;
+  color: #DC5555;
 
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
 
   font-size: 12px;
   font-weight: 600;
@@ -184,7 +196,7 @@
 }
 
 .navbar-logout-btn:hover {
-  background: #F8D5D5;
+  background: #FDE0E0;
 }
 
 /* MOBILE MENU BUTTON */
@@ -197,15 +209,13 @@
 
   background: transparent;
   border: none;
-  color: #172B4D;
+  color: #087F6A;
 
   cursor: pointer;
   padding: 6px;
 }
 
-/* =========================================
-   TABLET RESPONSIVE
-========================================= */
+/* TABLET RESPONSIVE */
 
 @media (max-width: 1100px) {
   .navbar-container {
@@ -229,9 +239,7 @@
   }
 }
 
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
+/* MOBILE NAVIGATION */
 
 @media (max-width: 900px) {
   .navbar {
@@ -259,8 +267,6 @@
     height: 36px;
   }
 
-  /* Vertical mobile menu */
-
   .navbar-links {
     display: none;
 
@@ -271,12 +277,12 @@
 
     padding: 13px 16px 17px;
 
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
 
-    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
-    box-shadow: 0 12px 25px rgba(23, 43, 77, 0.08);
+    border-bottom: 1px solid rgba(8, 127, 106, 0.12);
+    box-shadow: 0 12px 25px rgba(8, 127, 106, 0.08);
 
     flex-direction: column;
     align-items: stretch;
@@ -308,7 +314,7 @@
   }
 
   .navbar-link.active {
-    background: rgba(225, 245, 236, 0.9);
+    background: #DDF3EC;
   }
 
   .navbar-logout-btn {
@@ -335,8 +341,9 @@
   }
 
   .navbar-logo-icon {
-    width: 35px;
-    height: 35px;
+    width: 39px;
+    height: 39px;
+    padding: 6px;
   }
 
   .navbar-brand-text h2 {
@@ -353,13 +360,11 @@
   }
 }
 
-/* =========================================
-   SCROLLING GLASS EFFECT
-========================================= */
+/* GLASS EFFECT */
 
 @supports (backdrop-filter: blur(1px)) {
   .navbar {
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
   }

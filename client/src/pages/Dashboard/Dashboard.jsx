@@ -7,8 +7,6 @@ import {
   TrendingUp,
   TrendingDown,
   PiggyBank,
-  ArrowUpRight,
-  ArrowDownRight,
   Receipt,
   Bell,
   Target,
@@ -33,6 +31,7 @@ function Dashboard() {
   const [transactions, setTransactions] = useState([]);
   const [budgets, setBudgets] = useState([]);
   const [notifications, setNotifications] = useState([]);
+
   const [monthly, setMonthly] = useState({
     income: 0,
     expenses: 0,
@@ -42,9 +41,7 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // ===================================
   // FETCH DASHBOARD DATA
-  // ===================================
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -67,7 +64,8 @@ function Dashboard() {
           API.get("/notifications", config),
         ]);
 
-        // Dashboard summary
+        // DASHBOARD SUMMARY
+
         if (results[0].status === "fulfilled") {
           const dashboardData = results[0].value.data.summary;
 
@@ -84,7 +82,8 @@ function Dashboard() {
           throw results[0].reason;
         }
 
-        // Transactions and monthly calculations
+        // TRANSACTIONS AND MONTHLY CALCULATIONS
+
         if (results[1].status === "fulfilled") {
           const transactionList =
             results[1].value.data.transactions || [];
@@ -128,12 +127,14 @@ function Dashboard() {
           });
         }
 
-        // Budgets
+        // BUDGETS
+
         if (results[2].status === "fulfilled") {
           setBudgets(results[2].value.data.budgets || []);
         }
 
-        // Notifications
+        // NOTIFICATIONS
+
         if (results[3].status === "fulfilled") {
           const notificationList =
             results[3].value.data.notifications || [];
@@ -155,9 +156,7 @@ function Dashboard() {
     fetchDashboardData();
   }, []);
 
-  // ===================================
   // FORMAT CURRENCY
-  // ===================================
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat("en-IN", {
@@ -167,9 +166,7 @@ function Dashboard() {
     }).format(Number(amount) || 0);
   };
 
-  // ===================================
   // FORMAT DATE
-  // ===================================
 
   const formatDate = (date) => {
     if (!date) return "";
@@ -186,9 +183,7 @@ function Dashboard() {
     year: "numeric",
   });
 
-  // ===================================
   // USER NAME
-  // ===================================
 
   const getUserName = () => {
     try {
@@ -204,21 +199,17 @@ function Dashboard() {
 
   const getInitial = () => getUserName().charAt(0).toUpperCase();
 
-  // ===================================
   // LOADING
-  // ===================================
 
   if (loading) {
     return (
       <div className="dashboard-loading">
-        Loading your SpendWise dashboard...
+        Loading your TallyTeal dashboard...
       </div>
     );
   }
 
-  // ===================================
   // MAIN DASHBOARD
-  // ===================================
 
   return (
     <div className="dashboard-container">
@@ -227,8 +218,8 @@ function Dashboard() {
 
       <header className="dashboard-header">
         <div>
-          <h1>SpendWise</h1>
-          <p>Track Smart. Spend Better.</p>
+          <h1>TallyTeal</h1>
+          <p>Your Money. Your Way.</p>
         </div>
 
         <div className="dashboard-user">
@@ -417,10 +408,6 @@ function Dashboard() {
                 >
                   <div className="recent-transaction-info">
                     <h4>{transaction.category}</h4>
-                    <p>
-                      {transaction.description ||
-                        transaction.category}
-                    </p>
                     <span>{formatDate(transaction.date)}</span>
                   </div>
 
@@ -539,13 +526,15 @@ function Dashboard() {
 
                   <div>
                     <strong>
-                      {item.title || "SpendWise Alert"}
+                      {item.title || "TallyTeal Alert"}
                     </strong>
+
                     <p>
                       {item.message ||
                         item.description ||
                         "You have a new notification."}
                     </p>
+
                     <span>{formatDate(item.createdAt)}</span>
                   </div>
                 </div>

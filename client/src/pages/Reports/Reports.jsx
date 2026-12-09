@@ -1,6 +1,11 @@
 
 import React, { useState } from "react";
-import { FileSpreadsheet, Download, CalendarDays } from "lucide-react";
+import {
+  FileSpreadsheet,
+  Download,
+  CalendarDays,
+} from "lucide-react";
+
 import API from "../../services/api";
 import "./Reports.css";
 
@@ -64,8 +69,8 @@ function Reports() {
 
       link.download =
         reportType === "monthly"
-          ? `spendwise-${year}-${month.padStart(2, "0")}.csv`
-          : "spendwise-transactions.csv";
+          ? `tallyteal-${year}-${month.padStart(2, "0")}.csv`
+          : "tallyteal-transactions.csv";
 
       document.body.appendChild(link);
       link.click();
@@ -73,7 +78,9 @@ function Reports() {
 
       window.URL.revokeObjectURL(url);
 
-      setMessage("Your CSV report has been downloaded successfully!");
+      setMessage(
+        "Your TallyTeal CSV report has been downloaded successfully!"
+      );
     } catch (err) {
       setError("Unable to export report. Please try again.");
     } finally {
@@ -84,10 +91,13 @@ function Reports() {
   return (
     <div className="reports-container">
 
+      {/* Header */}
       <div className="reports-header">
         <div>
           <h1>Financial Reports</h1>
-          <p>Download and manage your financial records.</p>
+          <p>
+            Download and manage your financial records with TallyTeal.
+          </p>
         </div>
 
         <div className="reports-header-icon">
@@ -95,6 +105,7 @@ function Reports() {
         </div>
       </div>
 
+      {/* Success and Error Messages */}
       {message && (
         <div className="reports-success">{message}</div>
       )}
@@ -103,13 +114,17 @@ function Reports() {
         <div className="reports-error">{error}</div>
       )}
 
+      {/* Export Section */}
       <section className="report-export-card">
 
         <div className="report-card-heading">
           <FileSpreadsheet size={24} />
+
           <div>
             <h2>Export Transactions</h2>
-            <p>Download your transactions as an Excel-compatible CSV file.</p>
+            <p>
+              Download your transactions as an Excel-compatible CSV file.
+            </p>
           </div>
         </div>
 
@@ -169,6 +184,7 @@ function Reports() {
 
       </section>
 
+      {/* Information Cards */}
       <section className="report-info-grid">
 
         <div className="report-info-card">
@@ -177,6 +193,7 @@ function Reports() {
           </div>
 
           <h3>Monthly Reports</h3>
+
           <p>
             Select a month and year to export only those transactions.
           </p>
@@ -188,8 +205,10 @@ function Reports() {
           </div>
 
           <h3>Excel Compatible</h3>
+
           <p>
-            Open your downloaded CSV file using Microsoft Excel or other spreadsheet applications.
+            Open your downloaded CSV file using Microsoft Excel
+            or other spreadsheet applications.
           </p>
         </div>
 

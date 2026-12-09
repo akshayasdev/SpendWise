@@ -9,6 +9,7 @@ import {
 } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
+import NotificationMonitor from "./components/NotificationMonitor/NotificationMonitor";
 
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
@@ -29,6 +30,10 @@ function MainLayout() {
   return (
     <>
       <Navbar />
+
+      {/* Monitor notifications across application pages */}
+      <NotificationMonitor />
+
       <main>
         <Outlet />
       </main>
@@ -41,27 +46,63 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Public pages */}
-        <Route path="/" element={<Navigate to="/login" replace />} />
+
+        <Route
+          path="/"
+          element={<Navigate to="/login" replace />}
+        />
+
         <Route path="/login" element={<Login />} />
+
         <Route path="/register" element={<Register />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password/:token" element={<ResetPassword />} />
+
+        <Route
+          path="/forgot-password"
+          element={<ForgotPassword />}
+        />
+
+        <Route
+          path="/reset-password/:token"
+          element={<ResetPassword />}
+        />
 
         {/* Application pages */}
+
         <Route element={<MainLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/transactions" element={<Transactions />} />
-          <Route path="/transactions/add" element={<AddTransaction />} />
+
+          <Route
+            path="/transactions"
+            element={<Transactions />}
+          />
+
+          <Route
+            path="/transactions/add"
+            element={<AddTransaction />}
+          />
+
           <Route path="/budgets" element={<Budgets />} />
+
           <Route path="/analytics" element={<Analytics />} />
+
           <Route path="/insights" element={<Insights />} />
+
           <Route path="/reports" element={<Reports />} />
+
           <Route path="/profile" element={<Profile />} />
-          <Route path="/notifications" element={<Notifications />} />
+
+          <Route
+            path="/notifications"
+            element={<Notifications />}
+          />
         </Route>
 
         {/* Unknown pages */}
-        <Route path="*" element={<Navigate to="/login" replace />} />
+
+        <Route
+          path="*"
+          element={<Navigate to="/login" replace />}
+        />
       </Routes>
     </BrowserRouter>
   );

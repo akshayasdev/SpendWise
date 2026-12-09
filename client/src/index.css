@@ -1,10 +1,34 @@
 
 :root {
-  font-family: Arial, sans-serif;
-  color: #172B4D;
-  background: #F8FAFC;
+  font-family: "Inter", Arial, sans-serif;
+
+  /* TallyTeal Brand Colors */
+  --primary: #087F6A;
+  --primary-dark: #075E50;
+  --primary-light: #DDF3EC;
+  --accent: #35A88F;
+
+  /* Background Colors */
+  --background: #F4F8F6;
+  --surface: #FFFFFF;
+
+  /* Text Colors */
+  --text-primary: #183B35;
+  --text-secondary: #668078;
+  --text-muted: #91A49D;
+
+  /* Status Colors */
+  --success: #16856B;
+  --danger: #DC5555;
+  --warning: #E9A23B;
+
+  color: var(--text-primary);
+  background: var(--background);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -13,8 +37,21 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
-  background: #F8FAFC;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text-primary);
+  background: var(--background);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }

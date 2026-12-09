@@ -31,11 +31,11 @@ import API from "../../services/api";
 import "./Analytics.css";
 
 const COLORS = [
-  "#16856B",
-  "#172B4D",
+  "#087F6A",
+  "#35A88F",
   "#E5A43B",
-  "#D45B5B",
-  "#64748B",
+  "#DC5555",
+  "#668078",
   "#8B5CF6",
   "#0891B2",
   "#DB2777",
@@ -47,7 +47,7 @@ const monthNames = [
   "Sep", "Oct", "Nov", "Dec",
 ];
 
-// Custom chart tooltip
+// CUSTOM CHART TOOLTIP
 function CustomTooltip({ active, payload, label, formatCurrency }) {
   if (!active || !payload || !payload.length) {
     return null;
@@ -58,15 +58,15 @@ function CustomTooltip({ active, payload, label, formatCurrency }) {
       style={{
         background: "#FFFFFF",
         padding: "13px 16px",
-        border: "1px solid #E2E8F0",
+        border: "1px solid #DCEBE4",
         borderRadius: "12px",
-        boxShadow: "0 8px 25px rgba(23,43,77,0.12)",
+        boxShadow: "0 8px 25px rgba(24,59,53,0.12)",
         minWidth: "150px",
       }}
     >
       <p
         style={{
-          color: "#172B4D",
+          color: "#183B35",
           fontWeight: 700,
           fontSize: "13px",
           marginBottom: "10px",
@@ -91,7 +91,7 @@ function CustomTooltip({ active, payload, label, formatCurrency }) {
             {item.name || item.dataKey}
           </span>
 
-          <strong style={{ color: "#172B4D" }}>
+          <strong style={{ color: "#183B35" }}>
             {formatCurrency(item.value)}
           </strong>
         </div>
@@ -100,7 +100,7 @@ function CustomTooltip({ active, payload, label, formatCurrency }) {
   );
 }
 
-// Centre label for doughnut chart
+// DOUGHNUT CENTER LABEL
 function DoughnutCenterLabel({ viewBox, formatCurrency, total }) {
   const { cx, cy } = viewBox || {};
 
@@ -114,7 +114,7 @@ function DoughnutCenterLabel({ viewBox, formatCurrency, total }) {
         x={cx}
         y={cy - 9}
         textAnchor="middle"
-        fill="#8491A3"
+        fill="#91A49D"
         fontSize="11"
       >
         Total Expenses
@@ -124,7 +124,7 @@ function DoughnutCenterLabel({ viewBox, formatCurrency, total }) {
         x={cx}
         y={cy + 16}
         textAnchor="middle"
-        fill="#172B4D"
+        fill="#183B35"
         fontSize="17"
         fontWeight="700"
       >
@@ -152,7 +152,7 @@ function Analytics() {
     },
   });
 
-  // Fetch analytics from backend
+  // FETCH ANALYTICS
   const fetchAnalytics = async () => {
     try {
       setRefreshing(true);
@@ -204,7 +204,7 @@ function Analytics() {
     fetchAnalytics();
   }, []);
 
-  // Currency formatting
+  // CURRENCY FORMATTING
   const formatCurrency = (amount) =>
     new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -212,7 +212,7 @@ function Analytics() {
       maximumFractionDigits: 0,
     }).format(amount || 0);
 
-  // Compact chart axis labels
+  // CHART AXIS CURRENCY
   const formatAxisCurrency = (amount) => {
     if (amount >= 100000) {
       return `₹${(amount / 100000).toFixed(1)}L`;
@@ -225,7 +225,7 @@ function Analytics() {
     return `₹${amount}`;
   };
 
-  // Overall financial calculations
+  // OVERALL FINANCIAL CALCULATIONS
   const totalIncome = monthlyData.reduce(
     (sum, item) => sum + item.income,
     0
@@ -257,13 +257,13 @@ function Analytics() {
       ? (Number(topCategory.totalAmount) / totalExpenses) * 100
       : 0;
 
-  // Monthly chart filter
+  // MONTHLY CHART FILTER
   const filteredMonthlyData =
     trendRange === "all"
       ? monthlyData
       : monthlyData.slice(-Number(trendRange));
 
-  // Loading screen
+  // LOADING SCREEN
   if (loading) {
     return (
       <div className="analytics-container">
@@ -469,7 +469,7 @@ function Analytics() {
                 marginTop: "14px",
               }}
             >
-              <CalendarDays size={16} color="#16856B" />
+              <CalendarDays size={16} color="#087F6A" />
 
               <select
                 value={trendRange}
@@ -477,10 +477,10 @@ function Analytics() {
                 aria-label="Select chart date range"
                 style={{
                   padding: "9px 12px",
-                  border: "1px solid #E2E8F0",
+                  border: "1px solid #D8E7E1",
                   borderRadius: "8px",
                   background: "#FFFFFF",
-                  color: "#172B4D",
+                  color: "#183B35",
                   fontSize: "12px",
                   outline: "none",
                   cursor: "pointer",
@@ -513,14 +513,14 @@ function Analytics() {
                 <CartesianGrid
                   strokeDasharray="4 4"
                   vertical={false}
-                  stroke="#E9EEF4"
+                  stroke="#E5EFEA"
                 />
 
                 <XAxis
                   dataKey="monthLabel"
                   tick={{
                     fontSize: 11,
-                    fill: "#718096",
+                    fill: "#668078",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -540,7 +540,7 @@ function Analytics() {
                   tickFormatter={formatAxisCurrency}
                   tick={{
                     fontSize: 11,
-                    fill: "#718096",
+                    fill: "#668078",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -554,7 +554,7 @@ function Analytics() {
                     />
                   }
                   cursor={{
-                    fill: "rgba(22,133,107,0.05)",
+                    fill: "rgba(8,127,106,0.05)",
                   }}
                 />
 
@@ -564,14 +564,14 @@ function Analytics() {
                   iconType="circle"
                   wrapperStyle={{
                     fontSize: "12px",
-                    color: "#64748B",
+                    color: "#668078",
                   }}
                 />
 
                 <Bar
                   dataKey="income"
                   name="Income"
-                  fill="#16856B"
+                  fill="#087F6A"
                   radius={[6, 6, 0, 0]}
                   maxBarSize={48}
                 />
@@ -579,7 +579,7 @@ function Analytics() {
                 <Bar
                   dataKey="expenses"
                   name="Expenses"
-                  fill="#D45B5B"
+                  fill="#DC5555"
                   radius={[6, 6, 0, 0]}
                   maxBarSize={48}
                 />
@@ -656,14 +656,14 @@ function Analytics() {
         style={{
           marginBottom: "25px",
           background: "linear-gradient(120deg, #FFFFFF, #F0F9F5)",
-          borderColor: "#DCEFE7",
+          borderColor: "#DCEBE4",
         }}
       >
         <div className="analytics-chart-heading">
           <h2>
             <Sparkles
               size={19}
-              color="#16856B"
+              color="#087F6A"
               style={{
                 verticalAlign: "middle",
                 marginRight: "8px",
@@ -684,19 +684,20 @@ function Analytics() {
             gap: "18px",
           }}
         >
+          {/* SAVINGS RATE */}
           <div
             style={{
               background: "#FFFFFF",
               padding: "20px",
               borderRadius: "13px",
-              border: "1px solid #E5EEE9",
+              border: "1px solid #DCEBE4",
             }}
           >
-            <Target size={22} color="#16856B" />
+            <Target size={22} color="#087F6A" />
 
             <p
               style={{
-                color: "#718096",
+                color: "#668078",
                 fontSize: "12px",
                 marginTop: "12px",
               }}
@@ -706,7 +707,7 @@ function Analytics() {
 
             <h2
               style={{
-                color: "#16856B",
+                color: "#087F6A",
                 fontSize: "23px",
                 marginTop: "6px",
               }}
@@ -718,7 +719,7 @@ function Analytics() {
 
             <p
               style={{
-                color: "#8491A3",
+                color: "#91A49D",
                 fontSize: "11px",
                 marginTop: "6px",
               }}
@@ -727,19 +728,20 @@ function Analytics() {
             </p>
           </div>
 
+          {/* HIGHEST SPENDING */}
           <div
             style={{
               background: "#FFFFFF",
               padding: "20px",
               borderRadius: "13px",
-              border: "1px solid #E5EEE9",
+              border: "1px solid #DCEBE4",
             }}
           >
-            <TrendingDown size={22} color="#D45B5B" />
+            <TrendingDown size={22} color="#DC5555" />
 
             <p
               style={{
-                color: "#718096",
+                color: "#668078",
                 fontSize: "12px",
                 marginTop: "12px",
               }}
@@ -749,7 +751,7 @@ function Analytics() {
 
             <h2
               style={{
-                color: "#172B4D",
+                color: "#183B35",
                 fontSize: "21px",
                 marginTop: "6px",
               }}
@@ -759,7 +761,7 @@ function Analytics() {
 
             <p
               style={{
-                color: "#8491A3",
+                color: "#91A49D",
                 fontSize: "11px",
                 marginTop: "6px",
               }}
@@ -770,19 +772,20 @@ function Analytics() {
             </p>
           </div>
 
+          {/* AVAILABLE BALANCE */}
           <div
             style={{
               background: "#FFFFFF",
               padding: "20px",
               borderRadius: "13px",
-              border: "1px solid #E5EEE9",
+              border: "1px solid #DCEBE4",
             }}
           >
-            <Wallet size={22} color="#24466B" />
+            <Wallet size={22} color="#087F6A" />
 
             <p
               style={{
-                color: "#718096",
+                color: "#668078",
                 fontSize: "12px",
                 marginTop: "12px",
               }}
@@ -792,7 +795,7 @@ function Analytics() {
 
             <h2
               style={{
-                color: totalBalance >= 0 ? "#16856B" : "#D45B5B",
+                color: totalBalance >= 0 ? "#087F6A" : "#DC5555",
                 fontSize: "21px",
                 marginTop: "6px",
               }}
@@ -802,7 +805,7 @@ function Analytics() {
 
             <p
               style={{
-                color: "#8491A3",
+                color: "#91A49D",
                 fontSize: "11px",
                 marginTop: "6px",
               }}

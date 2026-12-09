@@ -39,7 +39,6 @@ function Budgets() {
 
   const [budgets, setBudgets] = useState([]);
   const [formData, setFormData] = useState({ ...initialForm });
-
   const [categories, setCategories] = useState([]);
 
   const [loading, setLoading] = useState(true);
@@ -58,7 +57,7 @@ function Budgets() {
     },
   });
 
-  // Fetch budgets and category suggestions
+  // FETCH BUDGETS AND CATEGORY SUGGESTIONS
   const fetchBudgets = async () => {
     try {
       setLoading(true);
@@ -70,15 +69,16 @@ function Budgets() {
           API.get("/transactions", getConfig()),
         ]);
 
-      const budgetList =
-        budgetResponse.data.budgets || [];
+      const budgetList = Array.isArray(budgetResponse.data)
+        ? budgetResponse.data
+        : budgetResponse.data.budgets || [];
 
-      const transactionList =
-        transactionResponse.data.transactions || [];
+      const transactionList = Array.isArray(transactionResponse.data)
+        ? transactionResponse.data
+        : transactionResponse.data.transactions || [];
 
       setBudgets(budgetList);
 
-      // Collect categories from existing budgets and transactions
       const existingCategories = [
         ...budgetList.map((item) => item.category),
         ...transactionList.map((item) => item.category),
@@ -107,15 +107,17 @@ function Budgets() {
     fetchBudgets();
   }, []);
 
-  // Handle form changes
+  // HANDLE FORM CHANGES
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   };
 
-  // Edit budget
+  // EDIT BUDGET
   const handleEdit = (budget) => {
     setEditingId(budget._id);
     setDeletingId(null);
@@ -136,7 +138,7 @@ function Budgets() {
     });
   };
 
-  // Cancel editing
+  // CANCEL EDITING
   const handleCancelEdit = () => {
     setEditingId(null);
     setFormData({ ...initialForm });
@@ -144,7 +146,7 @@ function Budgets() {
     setSuccess("");
   };
 
-  // Create or update budget
+  // CREATE OR UPDATE BUDGET
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -205,7 +207,7 @@ function Budgets() {
     }
   };
 
-  // Delete budget
+  // DELETE BUDGET
   const handleDelete = async (id) => {
     try {
       setDeleting(true);
@@ -231,15 +233,15 @@ function Budgets() {
     }
   };
 
-  // Format currency
+  // FORMAT CURRENCY
   const formatCurrency = (amount) =>
     new Intl.NumberFormat("en-IN", {
       style: "currency",
       currency: "INR",
       maximumFractionDigits: 2,
-    }).format(amount || 0);
+    }).format(Number(amount || 0));
 
-  // Progress bar color
+  // PROGRESS BAR COLOR
   const getProgressClass = (percentage) => {
     if (percentage >= 100) {
       return "budget-progress-danger";
@@ -252,7 +254,7 @@ function Budgets() {
     return "budget-progress-normal";
   };
 
-  // Budget status color
+  // BUDGET STATUS COLOR
   const getStatusClass = (status) => {
     if (status === "Exceeded") {
       return "budget-status-exceeded";
@@ -265,7 +267,7 @@ function Budgets() {
     return "budget-status-normal";
   };
 
-  // Summary calculations
+  // SUMMARY CALCULATIONS
   const totalBudget = budgets.reduce(
     (sum, budget) =>
       sum + Number(budget.budgetAmount || 0),
@@ -283,7 +285,7 @@ function Budgets() {
   return (
     <div className="budgets-container">
 
-      {/* Page Header */}
+      {/* PAGE HEADER */}
       <div className="budgets-header">
         <div>
           <h1>Budget Management</h1>
@@ -293,7 +295,7 @@ function Budgets() {
         </div>
       </div>
 
-      {/* Summary Cards */}
+      {/* SUMMARY CARDS */}
       <section className="budget-summary-cards">
 
         <div className="budget-summary-card">
@@ -325,7 +327,7 @@ function Budgets() {
 
       </section>
 
-      {/* Create / Edit Budget Form */}
+      {/* CREATE / EDIT BUDGET FORM */}
       <section className="budget-form-card">
 
         <h2>
@@ -352,7 +354,7 @@ function Budgets() {
 
           <div className="budget-form-grid">
 
-            {/* Custom Category */}
+            {/* CATEGORY */}
             <div className="budget-form-group">
               <label>Category</label>
 
@@ -377,7 +379,7 @@ function Budgets() {
               </datalist>
             </div>
 
-            {/* Amount */}
+            {/* AMOUNT */}
             <div className="budget-form-group">
               <label>Monthly Limit (₹)</label>
 
@@ -393,7 +395,7 @@ function Budgets() {
               />
             </div>
 
-            {/* Month */}
+            {/* MONTH */}
             <div className="budget-form-group">
               <label>Month</label>
 
@@ -411,7 +413,7 @@ function Budgets() {
               </select>
             </div>
 
-            {/* Year */}
+            {/* YEAR */}
             <div className="budget-form-group">
               <label>Year</label>
 
@@ -460,7 +462,7 @@ function Budgets() {
         </form>
       </section>
 
-      {/* Budget List */}
+      {/* BUDGET LIST */}
       <section className="budget-list-section">
 
         <div className="budget-list-header">
@@ -548,7 +550,7 @@ function Budgets() {
                     </span>
                   </div>
 
-                  {/* Edit and Delete */}
+                  {/* EDIT AND DELETE */}
                   <div className="budget-card-actions">
 
                     <button
@@ -576,7 +578,7 @@ function Budgets() {
 
                   </div>
 
-                  {/* Delete Confirmation */}
+                  {/* DELETE CONFIRMATION */}
                   {deletingId === budget._id && (
                     <div className="budget-delete-confirmation">
 

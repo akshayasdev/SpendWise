@@ -14,9 +14,6 @@ const transporter = nodemailer.createTransport({
   connectionTimeout: 30000,
   greetingTimeout: 30000,
   socketTimeout: 60000,
-
-  logger: false,
-  debug: false,
 });
 
 module.exports = transporter;

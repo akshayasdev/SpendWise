@@ -5,10 +5,35 @@ import { PlusCircle, X } from "lucide-react";
 import API from "../../services/api";
 import "./AddTransaction.css";
 
+const incomeCategories = [
+  "Salary",
+  "Freelance",
+  "Business",
+  "Investments",
+  "Interest",
+  "Other Income",
+];
+
+const expenseCategories = [
+  "Food",
+  "Groceries",
+  "Shopping",
+  "Transport",
+  "Rent",
+  "Bills",
+  "Healthcare",
+  "Education",
+  "Entertainment",
+  "Travel",
+  "Subscriptions",
+  "Personal Care",
+  "Other Expense",
+];
+
 function AddTransaction() {
   const navigate = useNavigate();
 
-  const [categories, setCategories] = useState([]);
+  const [existingCategories, setExistingCategories] = useState([]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -17,7 +42,6 @@ function AddTransaction() {
     type: "expense",
     amount: "",
     category: "",
-    description: "",
     paymentMethod: "UPI",
     date: new Date().toISOString().split("T")[0],
   });
@@ -28,7 +52,7 @@ function AddTransaction() {
     },
   });
 
-  // Fetch existing categories
+  // FETCH EXISTING CATEGORIES
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -38,15 +62,12 @@ function AddTransaction() {
           ? response.data
           : response.data.transactions || [];
 
-        const existingCategories = transactions
+        const categories = transactions
           .map((transaction) => transaction.category)
-          .filter(Boolean);
+          .filter(Boolean)
+          .map((category) => category.trim());
 
-        setCategories([
-          ...new Set(
-            existingCategories.map((category) => category.trim())
-          ),
-        ].sort());
+        setExistingCategories([...new Set(categories)].sort());
       } catch (err) {
         console.error("Could not load category suggestions:", err);
       }
@@ -55,17 +76,34 @@ function AddTransaction() {
     fetchCategories();
   }, []);
 
-  // Handle input changes
+  // CATEGORY OPTIONS BASED ON TRANSACTION TYPE
+  const predefinedCategories =
+    formData.type === "income"
+      ? incomeCategories
+      : expenseCategories;
+
+  const categoryOptions = [
+    ...new Set([
+      ...predefinedCategories,
+      ...existingCategories,
+    ]),
+  ];
+
+  // HANDLE INPUT CHANGES
   const handleChange = (e) => {
     const { name, value } = e.target;
 
     setFormData((previous) => ({
       ...previous,
       [name]: value,
+      ...(name === "type" ? { category: "" } : {}),
     }));
+
+    setError("");
+    setMessage("");
   };
 
-  // Submit transaction
+  // SUBMIT TRANSACTION
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -73,11 +111,11 @@ function AddTransaction() {
     setError("");
 
     if (!formData.category.trim()) {
-      setError("Please enter a category.");
+      setError("Please enter or select a category.");
       return;
     }
 
-    if (Number(formData.amount) <= 0) {
+    if (!formData.amount || Number(formData.amount) <= 0) {
       setError("Please enter an amount greater than zero.");
       return;
     }
@@ -88,9 +126,11 @@ function AddTransaction() {
       await API.post(
         "/transactions",
         {
-          ...formData,
+          type: formData.type,
           amount: Number(formData.amount),
           category: formData.category.trim(),
+          paymentMethod: formData.paymentMethod,
+          date: formData.date,
         },
         getConfig()
       );
@@ -124,6 +164,8 @@ function AddTransaction() {
 
         <form onSubmit={handleSubmit}>
 
+          {/* TRANSACTION TYPE */}
+
           <div className="add-form-group">
             <label>Transaction Type</label>
             <select
@@ -136,6 +178,8 @@ function AddTransaction() {
               <option value="income">Income</option>
             </select>
           </div>
+
+          {/* AMOUNT */}
 
           <div className="add-form-group">
             <label>Amount (₹)</label>
@@ -151,28 +195,34 @@ function AddTransaction() {
             />
           </div>
 
+          {/* CATEGORY */}
+
           <div className="add-form-group">
             <label>Category</label>
+
             <input
               type="text"
               name="category"
               list="category-suggestions"
               value={formData.category}
               onChange={handleChange}
-              placeholder="Enter any category"
+              placeholder="Select or enter a category"
+              autoComplete="off"
               required
             />
 
             <datalist id="category-suggestions">
-              {categories.map((category) => (
+              {categoryOptions.map((category) => (
                 <option key={category} value={category} />
               ))}
             </datalist>
 
             <small>
-              Enter any category you want, or select an existing suggestion.
+              Choose a suggested category or enter your own.
             </small>
           </div>
+
+          {/* PAYMENT METHOD */}
 
           <div className="add-form-group">
             <label>Payment Method</label>
@@ -189,6 +239,8 @@ function AddTransaction() {
             </select>
           </div>
 
+          {/* DATE */}
+
           <div className="add-form-group">
             <label>Date</label>
             <input
@@ -200,18 +252,8 @@ function AddTransaction() {
             />
           </div>
 
-          <div className="add-form-group">
-            <label>Description</label>
-            <textarea
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-              placeholder="Add a description (optional)"
-              rows="3"
-            />
-          </div>
+          {/* ACTION BUTTONS */}
 
-          {/* Form Action Buttons */}
           <div className="add-transaction-actions">
 
             <button

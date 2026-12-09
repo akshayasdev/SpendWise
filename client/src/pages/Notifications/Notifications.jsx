@@ -10,8 +10,6 @@ import {
   AlertTriangle,
   Info,
   CircleCheck,
-  Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 
@@ -25,18 +23,70 @@ function Notifications() {
   const [updating, setUpdating] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [popupNotification, setPopupNotification] = useState(null);
 
   const knownNotificationIds = useRef(null);
   const audioContextRef = useRef(null);
   const popupTimerRef = useRef(null);
 
+  // ===================================
+  // API CONFIGURATION
+  // ===================================
+
   const getConfig = () => ({
     headers: {
-      Authorization: `Bearer ${localStorage.getItem("spendwiseToken")}`,
+      Authorization: `Bearer ${localStorage.getItem(
+        "spendwiseToken"
+      )}`,
     },
   });
+
+  // ===================================
+  // UNLOCK AUDIO AUTOMATICALLY
+  // ===================================
+
+  useEffect(() => {
+    const unlockAudio = async () => {
+      try {
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!audioContextRef.current) {
+          audioContextRef.current = new AudioContextClass();
+        }
+
+        if (audioContextRef.current.state === "suspended") {
+          await audioContextRef.current.resume();
+        }
+
+        if (audioContextRef.current.state === "running") {
+          window.removeEventListener("pointerdown", unlockAudio);
+          window.removeEventListener("keydown", unlockAudio);
+        }
+      } catch (err) {
+        console.error("Audio unlock error:", err);
+      }
+    };
+
+    window.addEventListener("pointerdown", unlockAudio);
+    window.addEventListener("keydown", unlockAudio);
+
+    return () => {
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+
+      if (popupTimerRef.current) {
+        window.clearTimeout(popupTimerRef.current);
+      }
+
+      if (audioContextRef.current) {
+        audioContextRef.current.close().catch(() => {});
+        audioContextRef.current = null;
+      }
+    };
+  }, []);
 
   // ===================================
   // PLAY NOTIFICATION SOUND
@@ -63,9 +113,15 @@ function Notifications() {
       oscillator.frequency.setValueAtTime(660, now + 0.15);
 
       gainNode.gain.setValueAtTime(0.001, now);
-      gainNode.gain.exponentialRampToValueAtTime(0.18, now + 0.03);
+      gainNode.gain.exponentialRampToValueAtTime(
+        0.18,
+        now + 0.03
+      );
       gainNode.gain.setValueAtTime(0.18, now + 0.15);
-      gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      gainNode.gain.exponentialRampToValueAtTime(
+        0.001,
+        now + 0.35
+      );
 
       oscillator.start(now);
       oscillator.stop(now + 0.36);
@@ -87,6 +143,7 @@ function Notifications() {
 
     popupTimerRef.current = window.setTimeout(() => {
       setPopupNotification(null);
+      popupTimerRef.current = null;
     }, 6000);
   };
 
@@ -112,14 +169,14 @@ function Notifications() {
     }
 
     try {
-      const desktopNotification = new Notification(
-        notification.title || "SpendWise Alert",
+      const desktopNotification = new window.Notification(
+        notification.title || "TallyTeal Alert",
         {
           body:
             notification.message ||
             notification.description ||
             "You have a new notification.",
-          icon: "/favicon.ico",
+          icon: "/favicon.svg",
           tag: notification._id,
         }
       );
@@ -134,63 +191,6 @@ function Notifications() {
   };
 
   // ===================================
-  // ENABLE SOUND AND POPUP ALERTS
-  // ===================================
-
-  const enableAlerts = async () => {
-    try {
-      const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
-
-      if (!AudioContextClass) {
-        setError("Your browser does not support sound alerts.");
-        return;
-      }
-
-      if (!audioContextRef.current) {
-        audioContextRef.current = new AudioContextClass();
-      }
-
-      await audioContextRef.current.resume();
-
-      if (
-        "Notification" in window &&
-        Notification.permission === "default"
-      ) {
-        await Notification.requestPermission();
-      }
-
-      setSoundEnabled(true);
-      setError("");
-
-      if (
-        "Notification" in window &&
-        Notification.permission === "denied"
-      ) {
-        setSuccess(
-          "Sound and in-app popups enabled. Desktop notifications are blocked by browser settings."
-        );
-      } else {
-        setSuccess("Sound and popup alerts enabled successfully!");
-      }
-
-      // Play a test sound.
-      playNotificationSound();
-    } catch (err) {
-      setError("Unable to enable alerts. Check your browser settings.");
-    }
-  };
-
-  // ===================================
-  // DISABLE SOUND
-  // ===================================
-
-  const disableSound = () => {
-    setSoundEnabled(false);
-    setSuccess("Sound alerts disabled. Popup alerts will still appear.");
-  };
-
-  // ===================================
   // FETCH NOTIFICATIONS
   // ===================================
 
@@ -199,13 +199,18 @@ function Notifications() {
       setLoading(true);
       setError("");
 
-      const response = await API.get("/notifications", getConfig());
+      const response = await API.get(
+        "/notifications",
+        getConfig()
+      );
+
       const list = response.data.notifications || [];
 
       setNotifications(list);
       setUnreadCount(response.data.unreadCount || 0);
 
-      // Existing notifications are treated as already seen.
+      // Treat existing notifications as already seen.
+      // They should not trigger a sound on page opening.
       knownNotificationIds.current = new Set(
         list.map((item) => item._id)
       );
@@ -225,12 +230,6 @@ function Notifications() {
 
   useEffect(() => {
     fetchNotifications();
-
-    return () => {
-      if (popupTimerRef.current) {
-        window.clearTimeout(popupTimerRef.current);
-      }
-    };
   }, []);
 
   // ===================================
@@ -238,33 +237,50 @@ function Notifications() {
   // ===================================
 
   useEffect(() => {
+    let isMounted = true;
+
     const pollNotifications = async () => {
       try {
-        const response = await API.get("/notifications", getConfig());
+        const response = await API.get(
+          "/notifications",
+          getConfig()
+        );
+
+        if (!isMounted) return;
+
         const list = response.data.notifications || [];
 
         const previousIds = knownNotificationIds.current;
 
-        if (previousIds !== null) {
-          const newUnreadNotifications = list.filter(
-            (item) =>
-              !previousIds.has(item._id) && !item.isRead
+        // First successful poll establishes the baseline.
+        // Existing notifications will not produce alerts.
+        if (previousIds === null) {
+          knownNotificationIds.current = new Set(
+            list.map((item) => item._id)
           );
 
-          if (newUnreadNotifications.length > 0) {
-            const latestNotification = newUnreadNotifications[0];
+          setNotifications(list);
+          setUnreadCount(response.data.unreadCount || 0);
+          return;
+        }
 
-            // Show in-app popup.
-            showPopup(latestNotification);
+        // Find newly created unread notifications.
+        const newUnreadNotifications = list.filter(
+          (item) =>
+            !previousIds.has(item._id) && !item.isRead
+        );
 
-            // Play sound if enabled.
-            if (soundEnabled) {
-              playNotificationSound();
-            }
+        if (newUnreadNotifications.length > 0) {
+          const latestNotification = newUnreadNotifications[0];
 
-            // Show desktop notification if permission is granted.
-            showDesktopNotification(latestNotification);
-          }
+          // Show popup automatically.
+          showPopup(latestNotification);
+
+          // Play sound automatically when audio is available.
+          playNotificationSound();
+
+          // Show desktop notification if permission was already granted.
+          showDesktopNotification(latestNotification);
         }
 
         // Update known notification IDs.
@@ -275,7 +291,10 @@ function Notifications() {
         setNotifications(list);
         setUnreadCount(response.data.unreadCount || 0);
       } catch (err) {
-        console.error("Automatic notification check failed:", err);
+        console.error(
+          "Automatic notification check failed:",
+          err
+        );
       }
     };
 
@@ -284,8 +303,11 @@ function Notifications() {
       15000
     );
 
-    return () => window.clearInterval(intervalId);
-  }, [soundEnabled]);
+    return () => {
+      isMounted = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   // ===================================
   // MARK ONE NOTIFICATION AS READ
@@ -309,7 +331,9 @@ function Notifications() {
 
       setNotifications((previous) =>
         previous.map((item) =>
-          item._id === id ? { ...item, isRead: true } : item
+          item._id === id
+            ? { ...item, isRead: true }
+            : item
         )
       );
 
@@ -352,6 +376,7 @@ function Notifications() {
       );
 
       setUnreadCount(0);
+
       setSuccess("All notifications marked as read.");
     } catch (err) {
       setError(
@@ -380,7 +405,10 @@ function Notifications() {
       return <AlertTriangle size={21} />;
     }
 
-    if (text.includes("budget") || text.includes("expense")) {
+    if (
+      text.includes("budget") ||
+      text.includes("expense")
+    ) {
       return <Wallet size={21} />;
     }
 
@@ -415,7 +443,7 @@ function Notifications() {
     return (
       <div className="notifications-container">
         <p className="notifications-loading">
-          Loading notifications...
+          Loading TallyTeal notifications...
         </p>
       </div>
     );
@@ -438,7 +466,7 @@ function Notifications() {
 
           <div className="spendwise-popup-content">
             <strong>
-              {popupNotification.title || "New SpendWise Alert"}
+              {popupNotification.title || "New TallyTeal Alert"}
             </strong>
 
             <p>
@@ -463,56 +491,34 @@ function Notifications() {
       <div className="notifications-header">
         <div>
           <h1>Notifications</h1>
-          <p>Stay updated on your budgets and spending activity.</p>
+          <p>
+            Stay updated on your budgets and spending activity.
+          </p>
         </div>
 
         <div className="notifications-header-icon">
           <Bell size={28} />
-          {unreadCount > 0 && <span>{unreadCount}</span>}
-        </div>
-      </div>
 
-      {/* SOUND CONTROL */}
-
-      <div className="notification-sound-control">
-        <div>
-          {soundEnabled ? (
-            <Volume2 size={20} />
-          ) : (
-            <VolumeX size={20} />
+          {unreadCount > 0 && (
+            <span>{unreadCount}</span>
           )}
-
-          <span>
-            {soundEnabled
-              ? "Sound alerts are enabled"
-              : "Sound alerts are disabled"}
-          </span>
         </div>
-
-        {soundEnabled ? (
-          <button
-            className="sound-toggle-btn sound-disabled-btn"
-            onClick={disableSound}
-          >
-            Disable Sound
-          </button>
-        ) : (
-          <button
-            className="sound-toggle-btn"
-            onClick={enableAlerts}
-          >
-            <BellRing size={16} />
-            Enable Sound & Popup Alerts
-          </button>
-        )}
       </div>
+
+      {/* ERROR MESSAGE */}
 
       {error && (
-        <div className="notifications-error">{error}</div>
+        <div className="notifications-error">
+          {error}
+        </div>
       )}
 
+      {/* SUCCESS MESSAGE */}
+
       {success && (
-        <div className="notifications-success">{success}</div>
+        <div className="notifications-success">
+          {success}
+        </div>
       )}
 
       {/* SUMMARY */}
@@ -525,7 +531,9 @@ function Notifications() {
 
         <div className="notification-summary-card">
           <span>Unread Notifications</span>
-          <h2 className="unread-number">{unreadCount}</h2>
+          <h2 className="unread-number">
+            {unreadCount}
+          </h2>
         </div>
 
         <div className="notification-summary-card">
@@ -568,7 +576,9 @@ function Notifications() {
         {notifications.length === 0 ? (
           <div className="notification-empty">
             <Bell size={38} />
+
             <h3>No Notifications Yet</h3>
+
             <p>
               Budget alerts and other updates will appear here.
             </p>
@@ -590,11 +600,13 @@ function Notifications() {
               <div className="notification-item-content">
                 <div className="notification-item-heading">
                   <h3>
-                    {item.title || "SpendWise Notification"}
+                    {item.title || "TallyTeal Notification"}
                   </h3>
 
                   {!item.isRead && (
-                    <span className="unread-badge">New</span>
+                    <span className="unread-badge">
+                      New
+                    </span>
                   )}
                 </div>
 
