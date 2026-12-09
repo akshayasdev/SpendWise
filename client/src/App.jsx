@@ -1,6 +1,5 @@
 
 import React from "react";
-
 import {
   BrowserRouter,
   Routes,
@@ -13,6 +12,7 @@ import Navbar from "./components/Navbar/Navbar";
 
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
+import ForgotPassword from "./pages/ForgotPassword/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword/ResetPassword";
 
 import Dashboard from "./pages/Dashboard/Dashboard";
@@ -25,12 +25,10 @@ import Insights from "./pages/Insights/Insights";
 import Reports from "./pages/Reports/Reports";
 import Notifications from "./pages/Notifications/Notifications";
 
-// Common layout for all SpendWise application pages
 function MainLayout() {
   return (
     <>
       <Navbar />
-
       <main>
         <Outlet />
       </main>
@@ -42,87 +40,28 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public pages */}
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
 
-        {/* Public Pages - Without Navbar */}
-
-        <Route
-          path="/"
-          element={<Navigate to="/login" replace />}
-        />
-
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-
-        <Route
-          path="/reset-password/:token"
-          element={<ResetPassword />}
-        />
-
-        {/* All SpendWise Pages - With Navbar */}
-
+        {/* Application pages */}
         <Route element={<MainLayout />}>
-
-          <Route
-            path="/dashboard"
-            element={<Dashboard />}
-          />
-
-          <Route
-            path="/transactions"
-            element={<Transactions />}
-          />
-
-          <Route
-            path="/transactions/add"
-            element={<AddTransaction />}
-          />
-
-          <Route
-            path="/budgets"
-            element={<Budgets />}
-          />
-
-          <Route
-            path="/analytics"
-            element={<Analytics />}
-          />
-
-          <Route
-            path="/insights"
-            element={<Insights />}
-          />
-
-          <Route
-            path="/reports"
-            element={<Reports />}
-          />
-
-          <Route
-            path="/profile"
-            element={<Profile />}
-          />
-
-          <Route
-            path="/notifications"
-            element={<Notifications />}
-          />
-
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/transactions" element={<Transactions />} />
+          <Route path="/transactions/add" element={<AddTransaction />} />
+          <Route path="/budgets" element={<Budgets />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/notifications" element={<Notifications />} />
         </Route>
 
-        {/* Unknown Routes */}
-
-        <Route
-          path="*"
-          element={<Navigate to="/dashboard" replace />}
-        />
-
+        {/* Unknown pages */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
   );
