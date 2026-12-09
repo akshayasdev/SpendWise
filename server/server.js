@@ -26,6 +26,12 @@ const passwordResetRoutes = require("./routes/passwordResetRoutes");
 const app = express();
 
 // ===================================
+// TRUST RENDER PROXY
+// ===================================
+
+app.set("trust proxy", 1);
+
+// ===================================
 // MIDDLEWARE
 // ===================================
 
