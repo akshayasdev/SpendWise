@@ -95,7 +95,7 @@ function Register() {
   return (
     <div className="register-container">
       <div className="register-card">
-        <h1 className="register-logo">SpendWise</h1>
+        <h1 className="register-logo">TallyTeal</h1>
         <p className="register-tagline">Track Smart. Spend Better.</p>
 
         <h2>Create Your Account</h2>

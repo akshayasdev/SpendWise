@@ -76,12 +76,12 @@ function Login() {
   return (
     <div className="login-container">
       <div className="login-card">
-        <h1 className="login-logo">SpendWise</h1>
+        <h1 className="login-logo">TallyTeal</h1>
         <p className="login-tagline">Track Smart. Spend Better.</p>
 
         <h2>Welcome Back!</h2>
         <p className="login-description">
-          Sign in to your SpendWise account.
+          Sign in to your TallyTeal account.
         </p>
 
         {success && <p className="form-success">{success}</p>}
