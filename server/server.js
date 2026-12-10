@@ -22,6 +22,9 @@ const reportRoutes = require("./routes/reportRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const passwordResetRoutes = require("./routes/passwordResetRoutes");
 
+// Savings Goals
+const savingsGoalRoutes = require("./routes/savingsGoalRoutes");
+
 // Initialize Express
 const app = express();
 
@@ -75,12 +78,15 @@ app.use("/api/reports", reportRoutes);
 // Notifications
 app.use("/api/notifications", notificationRoutes);
 
+// Savings Goals
+app.use("/api/savings-goals", savingsGoalRoutes);
+
 // ===================================
 // HOME API
 // ===================================
 
 app.get("/", (req, res) => {
-  res.send("Welcome to SpendWise API!");
+  res.send("Welcome to TallyTeal API!");
 });
 
 // ===================================
@@ -89,7 +95,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
-    message: "SpendWise API is running successfully",
+    message: "TallyTeal API is running successfully",
   });
 });
 
@@ -106,5 +112,5 @@ connectDB();
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`SpendWise server running on port ${PORT}`);
+  console.log(`TallyTeal server running on port ${PORT}`);
 });

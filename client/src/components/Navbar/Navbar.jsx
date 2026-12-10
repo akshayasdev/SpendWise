@@ -14,6 +14,7 @@ import {
   Lightbulb,
   FileSpreadsheet,
   Bell,
+  PiggyBank,
 } from "lucide-react";
 
 import API from "../../services/api";
@@ -73,6 +74,11 @@ function Navbar() {
       name: "Budgets",
       path: "/budgets",
       icon: Wallet,
+    },
+    {
+     name: "Savings Goals",
+     path: "/savings-goals",
+     icon: PiggyBank,
     },
     {
       name: "Analytics",
