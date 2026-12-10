@@ -1,0 +1,335 @@
+
+.ai-assistant-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  color: var(--text-primary);
+}
+
+.ai-assistant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.ai-assistant-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ai-assistant-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 15px;
+}
+
+.ai-assistant-title h1 {
+  margin: 0 0 5px;
+  font-size: 25px;
+}
+
+.ai-assistant-title p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.ai-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-chat-card {
+  background: var(--surface);
+  border: 1px solid #e4eee9;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px rgba(24, 59, 53, 0.05);
+}
+
+.ai-chat-topbar {
+  padding: 17px 22px;
+  border-bottom: 1px solid #e8efeb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-chat-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+
+.ai-chat-status small {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ai-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--warning);
+}
+
+.ai-reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid #dce9e3;
+  color: var(--text-secondary);
+  border-radius: 9px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.ai-reset-btn:hover {
+  background: var(--background);
+}
+
+.ai-chat-messages {
+  height: 390px;
+  overflow-y: auto;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ai-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 85%;
+}
+
+.ai-user-message {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.ai-message-avatar {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.ai-user-message .ai-message-avatar {
+  background: var(--primary);
+  color: white;
+}
+
+.ai-message-content {
+  background: var(--background);
+  padding: 12px 16px;
+  border-radius: 5px 14px 14px 14px;
+}
+
+.ai-user-message .ai-message-content {
+  background: var(--primary-light);
+  border-radius: 14px 5px 14px 14px;
+}
+
+.ai-message-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: var(--text-secondary);
+}
+
+.ai-message-content p {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.ai-typing {
+  padding: 12px 15px;
+  color: var(--text-secondary);
+  background: var(--background);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.ai-suggestions {
+  padding: 17px 22px;
+  border-top: 1px solid #e8efeb;
+}
+
+.ai-suggestions > p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.ai-suggestion-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.ai-suggestion-list button {
+  border: 1px solid #dce9e3;
+  background: white;
+  color: var(--text-primary);
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ai-suggestion-list button:hover {
+  background: var(--primary-light);
+  border-color: var(--accent);
+}
+
+.ai-chat-input-area {
+  display: flex;
+  gap: 10px;
+  padding: 15px 22px;
+  border-top: 1px solid #e8efeb;
+}
+
+.ai-chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #dce9e3;
+  border-radius: 11px;
+  padding: 13px 15px;
+  outline: none;
+  font-size: 14px;
+}
+
+.ai-chat-input-area input:focus {
+  border-color: var(--primary);
+}
+
+.ai-chat-input-area button {
+  width: 46px;
+  min-width: 46px;
+  border: none;
+  border-radius: 11px;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ai-chat-input-area button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ai-demo-disclaimer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 0 15px 15px;
+  margin: 0;
+}
+
+.ai-feature-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.ai-feature-cards > div {
+  background: var(--surface);
+  border: 1px solid #e4eee9;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.ai-feature-cards svg {
+  color: var(--primary);
+}
+
+.ai-feature-cards h3 {
+  font-size: 15px;
+  margin: 12px 0 7px;
+}
+
+.ai-feature-cards p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 850px) {
+  .ai-feature-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-assistant-page {
+    padding: 20px 13px;
+  }
+
+  .ai-assistant-header {
+    align-items: flex-start;
+  }
+
+  .ai-assistant-title h1 {
+    font-size: 19px;
+  }
+
+  .ai-demo-badge {
+    font-size: 11px;
+  }
+
+  .ai-chat-messages {
+    height: 420px;
+    padding: 17px 12px;
+  }
+
+  .ai-message {
+    max-width: 95%;
+  }
+
+  .ai-chat-topbar,
+  .ai-chat-input-area {
+    padding: 13px;
+  }
+
+  .ai-chat-status small {
+    display: none;
+  }
+
+  .ai-suggestions {
+    padding: 15px;
+  }
+
+  .ai-feature-cards {
+    grid-template-columns: 1fr;
+  }
+}

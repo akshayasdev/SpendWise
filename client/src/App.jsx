@@ -29,15 +29,16 @@ import Reports from "./pages/Reports/Reports";
 import Notifications from "./pages/Notifications/Notifications";
 import SavingsGoals from "./pages/SavingsGoals/SavingsGoals";
 
+// AI pages
+import AIAssistant from "./pages/AIAssistant/AIAssistant";
+import AIInsights from "./pages/AIInsights/AIInsights";
+
 // MAIN APPLICATION LAYOUT
 function MainLayout() {
   return (
     <>
       <Navbar />
-
-      {/* Monitor notifications across application pages */}
       <NotificationMonitor />
-
       <main>
         <Outlet />
       </main>
@@ -51,92 +52,33 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* PUBLIC PAGES */}
+        <Route path="/" element={<Navigate to="/login" replace />} />
 
-        <Route
-          path="/"
-          element={<Navigate to="/login" replace />}
-        />
-
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-
-        <Route
-          path="/forgot-password"
-          element={<ForgotPassword />}
-        />
-
-        <Route
-          path="/reset-password/:token"
-          element={<ResetPassword />}
-        />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
 
         {/* APPLICATION PAGES */}
-
         <Route element={<MainLayout />}>
-          <Route
-            path="/dashboard"
-            element={<Dashboard />}
-          />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/transactions" element={<Transactions />} />
+          <Route path="/transactions/add" element={<AddTransaction />} />
+          <Route path="/budgets" element={<Budgets />} />
+          <Route path="/savings-goals" element={<SavingsGoals />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/notifications" element={<Notifications />} />
 
-          <Route
-            path="/transactions"
-            element={<Transactions />}
-          />
-
-          <Route
-            path="/transactions/add"
-            element={<AddTransaction />}
-          />
-
-          <Route
-            path="/budgets"
-            element={<Budgets />}
-          />
-
-          <Route
-            path="/savings-goals"
-            element={<SavingsGoals />}
-          />
-
-          <Route
-            path="/analytics"
-            element={<Analytics />}
-          />
-
-          <Route
-            path="/insights"
-            element={<Insights />}
-          />
-
-          <Route
-            path="/reports"
-            element={<Reports />}
-          />
-
-          <Route
-            path="/profile"
-            element={<Profile />}
-          />
-
-          <Route
-            path="/notifications"
-            element={<Notifications />}
-          />
+          {/* AI FEATURES */}
+          <Route path="/ai-assistant" element={<AIAssistant />} />
+          <Route path="/ai-insights" element={<AIInsights />} />
         </Route>
 
         {/* UNKNOWN PAGES */}
-
-        <Route
-          path="*"
-          element={<Navigate to="/login" replace />}
-        />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
   );

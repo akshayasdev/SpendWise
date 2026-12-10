@@ -21,7 +21,7 @@ const insightsRoutes = require("./routes/insightsRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const passwordResetRoutes = require("./routes/passwordResetRoutes");
-
+const aiRoutes = require("./routes/aiRoutes");
 // Savings Goals
 const savingsGoalRoutes = require("./routes/savingsGoalRoutes");
 
@@ -65,6 +65,9 @@ app.use("/api/dashboard", dashboardRoutes);
 
 // Analytics
 app.use("/api/analytics", analyticsRoutes);
+
+// AI
+app.use("/api/ai", aiRoutes);
 
 // Budgets
 app.use("/api/budgets", budgetRoutes);

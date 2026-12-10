@@ -15,6 +15,8 @@ import {
   FileSpreadsheet,
   Bell,
   PiggyBank,
+  Bot,
+  Sparkles,
 } from "lucide-react";
 
 import API from "../../services/api";
@@ -32,7 +34,6 @@ function Navbar() {
     },
   });
 
-  // FETCH UNREAD NOTIFICATION COUNT
   const fetchUnreadCount = async () => {
     const token = localStorage.getItem("spendwiseToken");
 
@@ -49,7 +50,6 @@ function Navbar() {
     }
   };
 
-  // AUTOMATIC REFRESH
   useEffect(() => {
     fetchUnreadCount();
 
@@ -76,9 +76,9 @@ function Navbar() {
       icon: Wallet,
     },
     {
-     name: "Savings Goals",
-     path: "/savings-goals",
-     icon: PiggyBank,
+      name: "Savings Goals",
+      path: "/savings-goals",
+      icon: PiggyBank,
     },
     {
       name: "Analytics",
@@ -89,6 +89,16 @@ function Navbar() {
       name: "Smart Insights",
       path: "/insights",
       icon: Lightbulb,
+    },
+    {
+      name: "AI Assistant",
+      path: "/ai-assistant",
+      icon: Bot,
+    },
+    {
+      name: "AI Insights",
+      path: "/ai-insights",
+      icon: Sparkles,
     },
     {
       name: "Reports",
@@ -117,7 +127,7 @@ function Navbar() {
     setMenuOpen(false);
   };
 
-  // NOTIFICATIONS NAVIGATION
+  // NOTIFICATIONS
   const openNotifications = () => {
     setMenuOpen(false);
     navigate("/notifications");
@@ -127,8 +137,7 @@ function Navbar() {
     <header className="navbar">
       <div className="navbar-container">
 
-        {/* TALLYTEAL BRAND */}
-
+        {/* BRAND */}
         <NavLink
           to="/dashboard"
           className="navbar-brand"
@@ -148,12 +157,10 @@ function Navbar() {
           </div>
         </NavLink>
 
-        {/* RIGHT SIDE ACTIONS */}
-
+        {/* RIGHT ACTIONS */}
         <div className="navbar-right-actions">
 
-          {/* NOTIFICATION BELL */}
-
+          {/* NOTIFICATION BUTTON */}
           <button
             className="navbar-notification-btn"
             onClick={openNotifications}
@@ -170,7 +177,6 @@ function Navbar() {
           </button>
 
           {/* MOBILE MENU BUTTON */}
-
           <button
             className="mobile-menu-btn"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -179,11 +185,9 @@ function Navbar() {
           >
             {menuOpen ? <X size={25} /> : <Menu size={25} />}
           </button>
-
         </div>
 
         {/* NAVIGATION */}
-
         <nav
           className={`navbar-links ${
             menuOpen ? "navbar-links-open" : ""
@@ -209,7 +213,6 @@ function Navbar() {
           })}
 
           {/* LOGOUT */}
-
           <button
             className="navbar-logout-btn"
             onClick={handleLogout}
